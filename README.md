@@ -349,4 +349,30 @@ For questions and support:
 ---
 
 **Note**: This is a Proof of Concept (PoC) implementation. Production deployment requires additional security audits, compliance reviews, and infrastructure hardening.
-# assessment-takehome
+
+---
+
+## Take-Home Task Changes
+
+Added a new read-only endpoint: `GET /api/market/summary`
+
+**Files changed:**
+- `backend/src/controllers/market.controller.js` — added `getSummary` handler
+- `backend/src/routes/market.routes.js` — registered `GET /summary` route
+
+**To test:**
+```bash
+cd backend && npm install && npm run dev
+# in another terminal:
+curl -s http://localhost:3001/api/market/summary
+```
+
+**Expected response:**
+```json
+{
+  "tokensListed": 247,
+  "totalTrades": 5432,
+  "totalVolume": "12400000",
+  "generatedAt": "2026-03-30T12:00:00.000Z"
+}
+```
